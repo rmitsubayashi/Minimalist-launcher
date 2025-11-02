@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Minimalist Launcher</string>
+
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_confirm">Confirm</string>
+
+    <string name="app_list_other">Other</string>
+
+    <string name="color_scheme_setting">Change Theme</string>
+
+    <string name="color_scheme_natural">Natural</string>
+    <string name="color_scheme_bubble_gum">Bubble Gum</string>
+    <string name="color_scheme_earthy">Earthy</string>
+    <string name="color_scheme_newspaper">Newspaper</string>
+</resources>
