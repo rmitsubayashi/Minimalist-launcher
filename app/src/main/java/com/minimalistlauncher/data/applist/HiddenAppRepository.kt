@@ -4,6 +4,9 @@ import com.minimalistlauncher.di.IODispatcher
 import com.minimalistlauncher.ui.applist.HiddenApp
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -12,9 +15,11 @@ class HiddenAppRepository @Inject constructor(
     @IODispatcher
     private val dispatcher: CoroutineDispatcher
 ) {
-    suspend fun getHiddenApps(): List<HiddenApp> {
-        return roomHiddenAppDao.getAll().map { roomObject ->
-            HiddenApp(roomObject.id, roomObject.label, roomObject.packageName)
+    fun getHiddenApps(): Flow<List<HiddenApp>> {
+        return roomHiddenAppDao.getAll().map { list ->
+            list.map { roomHiddenApp ->
+                HiddenApp(roomHiddenApp.id, roomHiddenApp.label, roomHiddenApp.packageName)
+            }
         }
     }
 
@@ -28,8 +33,8 @@ class HiddenAppRepository @Inject constructor(
         }
     }
 
-    fun removeHiddenApp(hiddenApp: HiddenApp) {
-        CoroutineScope(dispatcher).launch {
+    fun removeHiddenApp(hiddenApp: HiddenApp): Job {
+        return CoroutineScope(dispatcher).launch {
             roomHiddenAppDao.delete(hiddenApp.databaseID)
         }
     }

@@ -9,6 +9,7 @@ import com.minimalistlauncher.ui.applist.AppListApp
 import com.minimalistlauncher.ui.applist.AppListFolder
 import com.minimalistlauncher.ui.applist.AppListItem
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 
@@ -24,7 +25,7 @@ class GetAppListUseCase @Inject constructor(
         val appList = appListRepository.getFoldersAndApps()
         val removedUninstalledApps = removeUninstalledApps(appList, appsOnDevice.map { it.packageName }.toSet())
         val addedOtherApps = addOtherApps(appsOnDevice, removedUninstalledApps)
-        val hiddenAppPackageIDs = hiddenAppRepository.getHiddenApps().map { it.packageName }
+        val hiddenAppPackageIDs = hiddenAppRepository.getHiddenApps().first().map { it.packageName }
         val removedHiddenApps = removeHiddenApps(addedOtherApps, hiddenAppPackageIDs.toSet())
 
         return reorderAppList(removedHiddenApps)

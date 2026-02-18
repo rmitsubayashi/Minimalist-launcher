@@ -4,6 +4,7 @@ import com.minimalistlauncher.data.applist.AndroidAppRepository
 import com.minimalistlauncher.data.applist.AppListRepository
 import com.minimalistlauncher.data.applist.HiddenAppRepository
 import com.minimalistlauncher.ui.applist.AppListApp
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 class GetAddableAppsUseCase @Inject constructor(
@@ -25,7 +26,7 @@ class GetAddableAppsUseCase @Inject constructor(
                 availableApps.removeAll { it.packageName == item.packageName }
             }
         }
-        val hiddenAppPackageIDs = hiddenAppsRepository.getHiddenApps().map { it.packageName }.toSet()
+        val hiddenAppPackageIDs = hiddenAppsRepository.getHiddenApps().first().map { it.packageName }.toSet()
         availableApps.removeAll { hiddenAppPackageIDs.contains(it.packageName) }
 
         return availableApps.sortedBy { it.label }
